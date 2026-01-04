@@ -23,11 +23,18 @@ public class TransactionController {
 
     @GetMapping
     public List<Transaction> getTransactions(
+            // due to no required request param, this is the api request made at "http://localhost:8080/api/v1/transaction"
             @RequestParam(required = false) String service_provider){
         if(service_provider !=null ){
             return transactionService.getTransactionsFromServiceProvider(service_provider);
         }
         return transactionService.getTransactions();
+    }
+
+    //do i need to make it Required = True?
+    @GetMapping("/count_provider")
+    public List<Counter> getProviderCounts(){
+        return transactionService.getCountersFromServiceProvider();
     }
 
     @PostMapping
@@ -39,7 +46,7 @@ public class TransactionController {
     @PostMapping(value = "/upload", consumes = {"multipart/form-data"})
     //RequestPart used because a file used
     public ResponseEntity<Integer> uploadTransactions(
-            @RequestPart("file") MultipartFile file) throws IOException {
+            @RequestPart("file_upload") MultipartFile file) throws IOException {
         return ResponseEntity.ok(transactionService.uploadTransactions(file));
     }
 

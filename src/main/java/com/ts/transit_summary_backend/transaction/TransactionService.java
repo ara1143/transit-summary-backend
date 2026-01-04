@@ -35,6 +35,10 @@ public class TransactionService {
                 .collect(Collectors.toList());
     }
 
+    public List<Counter> getCountersFromServiceProvider() {
+        return transactionRepository.findCounterByServiceProvider();
+    }
+
     public Transaction addTransaction(Transaction transaction) {
         transactionRepository.save(transaction);
         return transaction; //to see what was saved
