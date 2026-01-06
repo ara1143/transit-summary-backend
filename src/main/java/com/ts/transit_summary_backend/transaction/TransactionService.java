@@ -39,6 +39,20 @@ public class TransactionService {
         return transactionRepository.findCounterByServiceProvider();
     }
 
+    public List<Counter> getCountersFromStoppages() {
+        return transactionRepository.findCounterByStoppage().stream()
+                .limit(5)
+                .collect(Collectors.toList());
+    }
+
+    public List<Counter> getCountersFromTransactionTypes() {
+        return transactionRepository.findCounterByTransactionType();
+    }
+
+    public List<Counter> getCountersFromNegativeBalance() {
+        return transactionRepository.findCounterByNegativeBalance();
+    }
+
     public Transaction addTransaction(Transaction transaction) {
         transactionRepository.save(transaction);
         return transaction; //to see what was saved

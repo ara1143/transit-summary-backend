@@ -37,6 +37,21 @@ public class TransactionController {
         return transactionService.getCountersFromServiceProvider();
     }
 
+    @GetMapping("/count_stoppage")
+    public List<Counter> getStoppageCounts(){
+        return transactionService.getCountersFromStoppages();
+    }
+
+    @GetMapping("/count_transactiontype")
+    public List<Counter> getTransactionTypeCounts(){
+        return transactionService.getCountersFromTransactionTypes();
+    }
+
+    @GetMapping("/count_negativebalance")
+    public List<Counter> getNegativeBalanceCounts(){
+        return transactionService.getCountersFromNegativeBalance();
+    }
+
     @PostMapping
     public ResponseEntity<Transaction> addTransaction(@RequestBody Transaction transaction){
         Transaction createdTransaction = transactionService.addTransaction(transaction);
