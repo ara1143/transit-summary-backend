@@ -6,6 +6,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Builder;
 
+//at about 2:23:00 in jwt video, he recaps what has been built
 //Builder is a design patter
 @Builder
 @Entity
